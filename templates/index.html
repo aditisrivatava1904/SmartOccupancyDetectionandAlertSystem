@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart Occupancy Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header>
+    <h1>Smart Occupancy Detection &amp; Alert System</h1>
+    <p>Live person count monitoring with automated email alerts</p>
+  </header>
+
+  <main>
+    <section class="video-panel">
+      <img src="{{ url_for('video_feed') }}" alt="Live video feed" />
+    </section>
+
+    <section class="status-panel">
+      <div class="card">
+        <h2>Current Occupancy</h2>
+        <p id="count" class="count">--</p>
+        <p class="threshold-label">Threshold: {{ threshold }} people</p>
+      </div>
+
+      <div class="card">
+        <h2>Alert Status</h2>
+        <p id="alert-status" class="status-badge status-ok">Normal</p>
+      </div>
+
+      <div class="card">
+        <h2>Last Updated</h2>
+        <p id="last-updated">--</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
